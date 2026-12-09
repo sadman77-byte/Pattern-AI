@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>প্যাটার্ন এআই (PatternAI) — BYOK Chatbot</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --user-msg: #2563eb;
+      --ai-msg: #1e293b;
+      --border: #334155;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Header & BYOK Bar */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #0f172a;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .brand-info h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .brand-info p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    select, button {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover, select:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    .key-status {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .key-status.active {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    /* Chat Container */
+    #chat-box {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .welcome-card {
+      background: var(--surface);
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      margin: auto 0;
+    }
+
+    .welcome-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .welcome-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .formula-pill {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--bg);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #38bdf8;
+      border: 1px solid var(--border);
+    }
+
+    .message {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      line-height: 1.6;
+      font-size: 0.95rem;
+      word-wrap: break-word;
+      position: relative;
+    }
+
+    .user {
+      align-self: flex-end;
+      background: var(--user-msg);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .ai {
+      align-self: flex-start;
+      background: var(--ai-msg);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .ai strong {
+      color: var(--accent);
+    }
+
+    .ai pre {
+      background: #0b1120;
+      padding: 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 8px 0;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .ai code {
+      font-family: Consolas, Monaco, monospace;
+      color: #7dd3fc;
+    }
+
+    /* Input Area */
+    .input-wrapper {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .input-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    textarea {
+      flex: 1;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      resize: none;
+      max-height: 140px;
+      min-height: 48px;
+      outline: none;
+      line-height: 1.4;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    /* Modal for BYOK */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .modal h3 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .modal p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .modal input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .typing {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo">∑ 5050</div>
+      <div class="brand-info">
+        <h1>PatternAI চ্যাটবট</h1>
+        <p>প্যাটার্ন ও শর্টকাট লজিক ইঞ্জিন (BYOK)</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <span id="key-badge" class="key-status">API Key নেই</span>
+      <select id="model-select" title="মডেল নির্বাচন করুন">
+        <option value="gemini-3.8-flash">Gemini 3.8 Flash (Fast & Free)</option>
+        <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite</option>
+        <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+      </select>
+      <button onclick="openModal()">🔑 API Key</button>
+      <button onclick="clearChat()" title="চ্যাট মুছুন">🗑️ ক্লিয়ার</button>
+    </div>
+  </header>
+
+  <main id="chat-box">
+    <div class="welcome-card" id="welcome">
+      <h2>প্যাটার্ন-ভিত্তিক এআই ইঞ্জিনে স্বাগতম!</h2>
+      <p>
+        যেভাবে ১ থেকে ১০০ পর্যন্ত সব সংখ্যা আলাদা যোগ না করে <strong>(১০০ × ৫০) + ৫০ = ৫০৫০</strong> প্যাটার্নে সমাধান করা যায়, ঠিক সেভাবেই এই এআই যেকোনো জটিল প্রশ্নকে ছোট প্যাটার্ন ও মূল সূত্রে ভেঙে উত্তর দেয়।
+      </p>
+      <div class="formula-pill">জটিলতা → প্যাটার্ন জোড়া → মূল সূত্র + অবশিষ্ট = নির্ভুল উত্তর</div>
+    </div>
+  </main>
+
+  <div class="input-wrapper">
+    <div class="input-container">
+      <textarea id="user-input" rows="1" placeholder="যেকোনো প্রশ্ন, গণিত, কোড বা যুক্তির প্যাটার্ন জানতে লিখুন..."></textarea>
+      <button class="btn-primary" id="send-btn" onclick="sendMessage()">পাঠান ➤</button>
+    </div>
+  </div>
+
+  <!-- BYOK Modal -->
+  <div class="modal-backdrop" id="api-modal">
+    <div class="modal">
+      <h3>🔑 আপনার Gemini API Key দিন (BYOK)</h3>
+      <p>
+        আপনার API Key শুধুমাত্র আপনার ব্রাউজারের লোকাল স্টোরেজে (LocalStorage) সেভ থাকবে। কোনো সার্ভারে পাঠানো হবে না। Google AI Studio থেকে ফ্রি Key নিতে পারেন।
+      </p>
+      <input type="password" id="api-key-input" placeholder="AIzaSy..." />
+      <div class="modal-actions">
+        <button onclick="removeKey()" style="color: var(--danger);">মুছে ফেলুন</button>
+        <button onclick="closeModal()">বন্ধ করুন</button>
+        <button class="btn-primary" onclick="saveKey()">সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'pattern_ai_gemini_key';
+    const chatBox = document.getElementById('chat-box');
+    const userInput = document.getElementById('user-input');
+    const keyBadge = document.getElementById('key-badge');
+    const apiModal = document.getElementById('api-modal');
+    const apiKeyInput = document.getElementById('api-key-input');
+    const modelSelect = document.getElementById('model-select');
+
+    // চ্যাট হিস্ট্রি মেমোরি
+    let conversationHistory = [];
+
+    // সিস্টেম প্রম্পট: আপনার প্যাটার্ন-পেয়ারিং দর্শনের ওপর ভিত্তি করে তৈরি
+    const SYSTEM_INSTRUCTION = `
+তুমি "PatternAI" — একটি বুদ্ধিমান, বিশ্লেষণধর্মী এআই সহকারী। তোমার মূল কাজের পদ্ধতি হলো "Pattern & Pairing Logic" (যেমন: ১ থেকে ১০০ পর্যন্ত একে একে যোগ না করে ৯৯+১, ৯৮+২ এভাবে জোড়া বানিয়ে ১০০×৫০ + ৫০ = ৫০৫০ বের করার কৌশল)।
+
+যেকোনো প্রশ্নের উত্তর দেওয়ার সময় নিচের কাঠামো অনুসরণ করবে (তবে সাধারণ কথাবার্তায় স্বাভাবিক থাকবে, আর গাণিতিক, যৌক্তিক, প্রোগ্রামিং বা বিশ্লেষণধর্মী প্রশ্নে অবশ্যই এই প্যাটার্ন দেখাবে):
+
+১. **🔍 মূল প্যাটার্ন (Core Pattern):** সমস্যাটির ভেতরের লুকানো সূত্র, জোড়া বা সংক্ষিপ্ত কাঠামো কী তা ১-২ লাইনে দেখাও।
+২. **⚡ শর্টকাট বিশ্লেষণ (Shortcut Logic):** অযথা দীর্ঘ ধাপ না বাড়িয়ে স্মার্ট উপায়ে সমাধান করো। কোনো অবশিষ্ট অংশ (Remainder/Edge Case) থাকলে তা আলাদাভাবে চিহ্নিত করো।
+৩. **✅ চূড়ান্ত উত্তর (Final Result):** স্পষ্ট ও নির্ভুল ফলাফল দাও।
+
+সবসময় ব্যবহারকারীর ভাষায় (বাংলায় প্রশ্ন করলে প্রাঞ্জল বাংলায়, ইংরেজিতে করলে ইংরেজিতে) উত্তর দাও।
+    `.trim();
+
+    function updateKeyStatus() {
+      const key = localStorage.getItem(STORAGE_KEY);
+      if (key && key.trim().length > 10) {
+        keyBadge.textContent = 'API Key সক্রিয় ✓';
+        keyBadge.classList.add('active');
+      } else {
+        keyBadge.textContent = 'API Key নেই';
+        keyBadge.classList.remove('active');
+      }
+    }
+
+    function openModal() {
+      apiKeyInput.value = localStorage.getItem(STORAGE_KEY) || '';
+      apiModal.classList.add('open');
+    }
+
+    function closeModal() {
+      apiModal.classList.remove('open');
+    }
+
+    function saveKey() {
+      const val = apiKeyInput.value.trim();
+      if (!val) {
+        alert('অনুগ্রহ করে একটি সঠিক API Key দিন।');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, val);
+      updateKeyStatus();
+      closeModal();
+    }
+
+    function removeKey() {
+      localStorage.removeItem(STORAGE_KEY);
+      apiKeyInput.value = '';
+      updateKeyStatus();
+      closeModal();
+    }
+
+    function clearChat() {
+      conversationHistory = [];
+      chatBox.innerHTML = `
+        <div class="welcome-card" id="welcome">
+          <h2>চ্যাট পরিষ্কার করা হয়েছে!</h2>
+          <p>নতুন কোনো সমস্যা দিন—প্যাটার্ন খুঁজে সমাধান করা যাক।</p>
+        </div>
+      `;
+    }
+
+    // সাধারণ মার্কডাউন ফরম্যাটার (Bold, Code Block, Inline Code, Line Breaks)
+    function formatMarkdown(text) {
+      let escaped = text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+      // Code blocks
+      escaped = escaped.replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
+      // Inline code
+      escaped = escaped.replace(/`([^`]+)`/g, '<code>$1</code>');
+      // Bold
+      escaped = escaped.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      // Line breaks
+      escaped = escaped.replace(/\n/g, '<br>');
+      return escaped;
+    }
+
+    function appendMessage(role, text) {
+      const welcome = document.getElementById('welcome');
+      if (welcome) welcome.remove();
+
+      const div = document.createElement('div');
+      div.className = `message ${role}`;
+      div.innerHTML = role === 'ai' ? formatMarkdown(text) : text.replace(/\n/g, '<br>');
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return div;
+    }
+
+    async function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      const apiKey = localStorage.getItem(STORAGE_KEY);
+      if (!apiKey) {
+        openModal();
+        return;
+      }
+
+      userInput.value = '';
+      userInput.style.height = '48px';
+      appendMessage('user', text);
+
+      conversationHistory.push({
+        role: 'user',
+        parts: [{ text }]
+      });
+
+      const loadingDiv = appendMessage('ai', '<span class="typing">প্যাটার্ন বিশ্লেষণ করছি...</span>');
+      const selectedModel = modelSelect.value;
+
+      try {
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${selectedModel}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              system_instruction: {
+                parts: [{ text: SYSTEM_INSTRUCTION }]
+              },
+              contents: conversationHistory
+            })
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error?.message || 'API রিকোয়েস্ট ব্যর্থ হয়েছে।');
+        }
+
+        const aiReply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'কোনো উত্তর পাওয়া যায়নি।';
+        loadingDiv.innerHTML = formatMarkdown(aiReply);
+
+        conversationHistory.push({
+          role: 'model',
+          parts: [{ text: aiReply }]
+        });
+
+      } catch (err) {
+        loadingDiv.innerHTML = `<span style="color: var(--danger);">⚠️ ত্রুটি: ${err.message}</span>`;
+        conversationHistory.pop();
+      }
+    }
+
+    // Enter চাপলে মেসেজ যাবে, Shift+Enter চাপলে নতুন লাইন হবে
+    userInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    // অটো-রিসাইজ টেক্সটএরিয়া
+    userInput.addEventListener('input', function () {
+      this.style.height = '48px';
+      this.style.height = Math.min(this.scrollHeight, 140) + 'px';
+    });
+
+    // শুরুতে স্ট্যাটাস চেক
+    updateKeyStatus();
+  </script>
+</body>
+</html>
