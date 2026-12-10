@@ -15,7 +15,7 @@ Half Offline. Calculator runs on phone. LLM still offline. Goal= Full offline.
 ## The Core Idea
 
 Traditional AI: Calculates step-by-step. O(n)
-Pattern AI: Recognizes the pattern. O(1)
+Pattern AI: Recognizes the pattern. O(1min)
 
 Example: Sum of 1 to 100
 
