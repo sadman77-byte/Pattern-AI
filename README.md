@@ -12,7 +12,7 @@ Pattern AI is a mobile-native, low-cost AI workflow that solves problems by find
 
 "Pattern AI: Same Data as ChatGPT, Better Pattern Answer, 1 Min, 1% Battery"
 
-Half Offline. Calculator runs on phone. LLM still offline. Goal= Full offline. 
+Half Offline. Calculator runs on offline  phone. LLM still online. Goal= Full offline. 
 
 ## The Core Idea
 
@@ -39,7 +39,7 @@ Example please: Sum of 1 to 100
 
 - **Low Cost:** Pattern needs 30 tokens, Brute Force needs 300,000 tokens
 - **Low Power:** Runs on Android phone, no server needed
-- **Fast:** minimum 1 minute and spend 20 MB by deducting 1% charge.
+- **Fast:** minimum 1 minute and spend 15 MB by deducting 1% charge.
 
 ## Disciplines Where 1+1=1
 
