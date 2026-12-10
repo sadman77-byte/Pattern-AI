@@ -10,7 +10,7 @@ https://graceful-fenglisu-2d92d1.netlify.app/
 
 Pattern AI is a mobile-native, low-cost AI workflow that solves problems by finding the pattern first, instead of brute-force calculation.
 
-No Data Center. No Big GPU. Runs on Phone.
+Half Offline. Calculator runs on phone. LLM still offline. Goal= Full offline. 
 
 ## The Core Idea
 
