@@ -37,7 +37,7 @@ Example: Sum of 1 to 100
 
 - **Low Cost:** Pattern needs 30 tokens, Brute Force needs 300,000 tokens
 - **Low Power:** Runs on Android phone, no server needed
-- **Fast:** 0.001 sec vs 30 sec
+- **Fast:** minimum 1 minute
 
 ## Disciplines Where 1+1=1
 
