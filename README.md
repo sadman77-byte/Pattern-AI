@@ -15,9 +15,9 @@ Half Offline. Calculator runs on phone. LLM still offline. Goal= Full offline.
 ## The Core Idea
 
 Traditional AI: Calculates step-by-step. O(n)
-Pattern AI: Recognizes the pattern. O(1min)
+Pattern AI: Recognizes the pattern. O(1)
 
-Example: Sum of 1 to 100
+Example please: Sum of 1 to 100
 
 ### Traditional AI (Brute Force)
 1+2=3, 3+3=6, 6+4=10... (100 steps)
@@ -37,7 +37,7 @@ Example: Sum of 1 to 100
 
 - **Low Cost:** Pattern needs 30 tokens, Brute Force needs 300,000 tokens
 - **Low Power:** Runs on Android phone, no server needed
-- **Fast:** minimum 1 minute
+- **Fast:** minimum 1 minute and spend 20 MB by deducting 1% charge.
 
 ## Disciplines Where 1+1=1
 
