@@ -1,5 +1,38 @@
 # Pattern-AI
 
+Most of the AI:
+
+Question
+
+ ↓
+ 
+Information
+
+ ↓
+ 
+Conclusion
+
+In the contrast, Pattern AI:
+
+Question
+
+ ↓
+ 
+Hidden Pattern
+
+ ↓
+ 
+Reasoning Structure
+
+ ↓
+ 
+Exception Handling
+
+ ↓
+ 
+Conclusion
+
+
 # Pattern AI
 
 Link:
