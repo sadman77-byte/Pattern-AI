@@ -41,7 +41,7 @@ https://graceful-fenglisu-2d92d1.netlify.app/
 
 **Don't Calculate. Find the Pattern First.**
 
-Pattern AI is a mobile-native, low-cost AI workflow that solves problems by finding the pattern first, instead of brute-force calculation.
+Pattern AI is Gricean Maxim-based mobile-native, low cost, AI workflow that solves problems by finding the pattern first, instead of brute-force calculation.
 
 "Pattern AI: Same Data as ChatGPT, Better Pattern Answer, 1 Min, 1% Battery"
 
