@@ -37,7 +37,7 @@ Conclusion
 
 Link:
 
-https://graceful-fenglisu-2d92d1.netlify.app/
+https://precious-bombolone-d07908.netlify.app/
 
 **Don't Calculate. Find the Pattern First.**
 
